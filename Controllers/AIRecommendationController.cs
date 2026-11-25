@@ -21,6 +21,7 @@ namespace HumanitarianAPI.Controllers
         { 
             return await _context.AIRecommendations.ToListAsync(); 
         }
+    
 
         // --- STEP 06: FULL AI INTEGRATION ENGINE ---
         [HttpPost("generate/{requestId}")]
@@ -33,6 +34,14 @@ namespace HumanitarianAPI.Controllers
             string category = (request.Category ?? "").ToLower();
             string location = (request.Location ?? "").ToLower();
 
+// 1. Request Classification
+            string classifiedType = category.Contains("medical") ? "Medical Emergency" :
+                                    desc.Contains("food") || desc.Contains("water") ? "Resource Deficit" :
+                                    desc.Contains("flood") || desc.Contains("trapped") ? "Evacuation & Rescue" : "General Aid";
+
+            // 2. Priority Prediction
+            string predictedPriority = (desc.Contains("urgent") || desc.Contains("critical") || desc.Contains("severe") || desc.Contains("bleeding") || desc.Contains("trapped")) 
+                                     ? "Critical / High" : "Standard / Moderate";
 
             // 3. Duplicate Request Detection
             var existingRequests = await _context.AssistanceRequests.ToListAsync();
