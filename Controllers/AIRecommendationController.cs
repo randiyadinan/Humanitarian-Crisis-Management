@@ -34,7 +34,7 @@ namespace HumanitarianAPI.Controllers
             string category = (request.Category ?? "").ToLower();
             string location = (request.Location ?? "").ToLower();
 
-// 1. Request Classification
+            // 1. Request Classification
             string classifiedType = category.Contains("medical") ? "Medical Emergency" :
                                     desc.Contains("food") || desc.Contains("water") ? "Resource Deficit" :
                                     desc.Contains("flood") || desc.Contains("trapped") ? "Evacuation & Rescue" : "General Aid";
@@ -59,28 +59,8 @@ namespace HumanitarianAPI.Controllers
             string matchedVolunteerInfo = bestVolunteer != null 
                 ? $"Assigned Volunteer ID: {bestVolunteer.Id}" 
                 : "Standby Rapid Response Team Deployed";
-                
-            // Save AI Analysis into Database
-            var recommendation = new AIRecommendation
-            {
-                RequestId = request.Id,
-                SuggestedAction = $"[Classified: {classifiedType}] -> {predictedPriority} -> Action: {dispatchAction(classifiedType)}",
-                MatchingResource = $"{matchedResourceInfo} | {duplicateStatus}",
-                ConfidenceScore = 0.95
-            };
 
-            _context.AIRecommendations.Add(recommendation);
-            await _context.SaveChangesAsync();
-
-            return Ok(new {
-                Message = "AI Multi-Layer Analysis Completed Successfully",
-                Classification = classifiedType,
-                Priority = predictedPriority,
-                DuplicateCheck = duplicateStatus,
-                ResourceMatch = matchedResourceInfo,
-                VolunteerMatch = matchedVolunteerInfo,
-                AIRecommendationRecord = recommendation
-            });
+            
         }
 
         private string dispatchAction(string type)
