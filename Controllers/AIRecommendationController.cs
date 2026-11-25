@@ -48,7 +48,18 @@ namespace HumanitarianAPI.Controllers
             bool isDuplicatePossible = existingRequests.Any(r => r.Id != requestId && (r.Location ?? "").ToLower().Contains(location.Split(',')[0].Trim()));
             string duplicateStatus = isDuplicatePossible ? "⚠️ Potential Duplicate Detected in Sector" : "✅ Unique Request Verified";
 
-            
+            // 4. Resource Matching (Using safe ID reference)
+            var availableResource = await _context.Resources.FirstOrDefaultAsync();
+            string matchedResourceInfo = availableResource != null 
+                ? $"Matched Resource ID: {availableResource.Id}" 
+                : "General Relief Inventory Dispatch";
+
+            // 5. Volunteer Matching (Using safe ID reference)
+            var bestVolunteer = await _context.Volunteers.FirstOrDefaultAsync();
+            string matchedVolunteerInfo = bestVolunteer != null 
+                ? $"Assigned Volunteer ID: {bestVolunteer.Id}" 
+                : "Standby Rapid Response Team Deployed";
+                
             // Save AI Analysis into Database
             var recommendation = new AIRecommendation
             {
