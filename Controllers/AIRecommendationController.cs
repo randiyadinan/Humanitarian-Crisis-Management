@@ -21,6 +21,7 @@ namespace HumanitarianAPI.Controllers
         { 
             return await _context.AIRecommendations.ToListAsync(); 
         }
+    
 
         // --- STEP 06: FULL AI INTEGRATION ENGINE ---
         [HttpPost("generate/{requestId}")]
