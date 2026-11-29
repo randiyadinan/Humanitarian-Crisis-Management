@@ -3,6 +3,7 @@ import sys
 
 DATABASE = "humanitarian_test.db"
 
+# Member 5 (feature/testing): Integrity constraint verification test cases
 tests = [
     (
         "Negative Resource Quantity",
@@ -38,6 +39,12 @@ tests = [
         "Zero Shelter Capacity and Occupancy",
         "INSERT INTO Shelters (Name, Location, Capacity, CurrentOccupancy) "
         "VALUES ('Test', 'Test', 0, 0)",
+        False
+    ),
+    (
+        "Shelter Occupancy Equals Capacity",
+        "INSERT INTO Shelters (Name, Location, Capacity, CurrentOccupancy) "
+        "VALUES ('Full Shelter', 'Test Location', 25, 25)",
         False
     )
 ]
