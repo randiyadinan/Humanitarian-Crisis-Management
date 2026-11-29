@@ -8,22 +8,22 @@ Technologies Used
 
 Backend
 
-* ASP.NET Core Web API
-* C#
-* .NET 10
-* Entity Framework Core
+- ASP.NET Core Web API
+- C#
+- .NET 10
+- Entity Framework Core
 
 Database
 
-* SQLite
+- SQLite
 
 API Documentation
 
-* Swagger / OpenAPI
+- Swagger / OpenAPI
 
 Frontend
 
-* HTML
+- HTML
 
 Project Structure
 
@@ -35,7 +35,7 @@ HumanitarianAPI/
 ├── Models/
 ├── Properties/
 ├── frontend/
-│   └── index.html
+│ └── index.html
 │
 ├── HumanitarianAPI.csproj
 ├── Program.cs
@@ -46,24 +46,24 @@ HumanitarianAPI/
 
 Main System Modules
 
-* User Management
-* Authentication
-* Crisis Event Management
-* Assistance Request Management
-* Resource Management
-* Shelter Management
-* Volunteer Management
-* Donation Management
-* Notification Management
-* AI Recommendation Management
+- User Management
+- Authentication
+- Crisis Event Management
+- Assistance Request Management
+- Resource Management
+- Shelter Management
+- Volunteer Management
+- Donation Management
+- Notification Management
+- AI Recommendation Management
 
 Prerequisites
 
 Install the following before running the project:
 
-* .NET 10 SDK
-* Visual Studio Code or Visual Studio
-* Git
+- .NET 10 SDK
+- Visual Studio Code or Visual Studio
+- Git
 
 Installation and Setup
 
@@ -94,7 +94,7 @@ The application uses SQLite as its database.
 Database connection is configured in appsettings.json.
 
 "ConnectionStrings": {
-  "DefaultConnection": "Data Source=humanitarian.db"
+"DefaultConnection": "Data Source=humanitarian.db"
 }
 
 Entity Framework Core is used to manage database operations and migrations.
@@ -103,22 +103,22 @@ API Testing
 
 The API can be tested using:
 
-* Swagger UI
-* HTTP requests
-* Postman
+- Swagger UI
+- HTTP requests
+- Postman
 
 Configuration Notes
 
-* Swagger is enabled in the Development environment.
-* SQLite is used for local database storage.
-* CORS is configured in the application.
-* The current development CORS policy allows all origins, methods, and headers. This should be restricted before production deployment.
+- Swagger is enabled in the Development environment.
+- SQLite is used for local database storage.
+- CORS is configured in the application.
+- The current development CORS policy allows all origins, methods, and headers. This should be restricted before production deployment.
 
 Known Limitations
 
-* The current configuration is intended for development.
-* Production security and deployment settings may require further configuration.
-* Test credentials and API endpoint details should be added when finalized.
+- The current configuration is intended for development.
+- Production security and deployment settings may require further configuration.
+- Test credentials and API endpoint details should be added when finalized.
 
 Team Collaboration
 
@@ -131,3 +131,10 @@ Repository
 GitHub Repository:
 
 https://github.com/randiyadinan/Humanitarian-Crisis-Management
+
+Project Introduction
+Features
+Technologies Used
+Folder Structure
+Installation Steps
+Screenshots section (leave placeholders if needed)
